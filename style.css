@@ -1,0 +1,200 @@
+:root {
+    --warm-amber: #f8d7b1;
+    --soft-peach: #ffcbaf;
+    --deep-night: #120c0c;
+    --text-color: rgba(255, 230, 210, 0.95);
+    /* Define Cerulean Color */
+    --cerulean-glow: rgba(0, 180, 255, 0.85); 
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--deep-night);
+    color: var(--text-color);
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+/* Atmospheric Background */
+.night-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(60, 40, 30, 0.3) 0%, rgba(0, 0, 0, 0.9) 100%);
+    z-index: -1;
+    transition: all 4s ease;
+}
+
+/* Rain Effect */
+.rain-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* Scenes */
+.scene {
+    display: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+.scene.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Typography & Buttons */
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: textFade 2s forwards;
+}
+
+h1 {
+    font-weight: normal;
+    font-style: italic;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: textFade 2s forwards 1s;
+}
+
+.fade-in-bold {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--warm-amber);
+    margin-top: 1rem;
+}
+
+.main-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 20px;
+    transition: 0.4s ease;
+}
+
+.main-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--soft-peach);
+}
+
+/* --- THE PHOTO FRAME STYLE --- */
+.photo-frame {
+    width: 220px;
+    height: 280px; 
+    margin: 0 auto 30px;
+    background: #fff;
+    padding: 10px;
+    padding-bottom: 40px;
+    /* CHANGE HERE: Cerulean Blue Glow */
+    box-shadow: 0 0 80px var(--cerulean-glow), 0 10px 30px rgba(0,0,0,0.5);
+    transform: rotate(-3deg); 
+    opacity: 0;
+    animation: photoFade 3s forwards;
+    animation-delay: 0.5s;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Optional: removed sepia so the image colors pop against the blue glow */
+    /* filter: sepia(20%) contrast(1.1); */ 
+}
+
+/* Hug Zone & Circle */
+.hug-zone {
+    cursor: pointer;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hug-circle {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: transform 3s ease;
+}
+
+.hug-emoji {
+    font-size: 3rem;
+    z-index: 2;
+    opacity: 0.6;
+}
+
+.inner-glow {
+    position: absolute;
+    inset: 0;
+    background: var(--soft-peach);
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* Interaction States (While Holding) */
+body.holding .night-overlay {
+    background: radial-gradient(circle at center, rgba(255, 150, 100, 0.15) 0%, rgba(0, 0, 0, 0.9) 100%);
+    transform: scale(1.1);
+}
+
+body.holding .hug-circle {
+    transform: scale(1.25);
+}
+
+body.holding .inner-glow {
+    opacity: 0.5;
+    animation: breathe 2s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+@keyframes textFade {
+    to { opacity: 1; }
+}
+
+@keyframes photoFade {
+    to { opacity: 1; transform: rotate(-3deg) translateY(0); }
+}
+
+#mute-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.4;
+    z-index: 100;
+}
+
+.hidden { display: none; }

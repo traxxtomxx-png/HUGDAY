@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If You Were Here, I’d Hold You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="night-overlay"></div>
+    <div class="rain-container" id="rain"></div>
+    
+    <audio id="bg-music" loop src="bg-music.mp3"></audio>
+    <audio id="heartbeat" loop src="https://actions.google.com/sounds/v1/human_voices/heartbeat.ogg"></audio>
+
+    <div class="ui-container">
+        
+        <section id="scene-opening" class="scene active">
+            <div class="text-group">
+                <p class="fade-in">Some days are heavy.</p>
+                <p class="fade-in">Some nights feel longer than they should.</p>
+                <p class="fade-in">And sometimes...</p>
+                <p class="fade-in">We both need a hug to fix everything.</p>
+                <button id="start-btn" class="main-btn">Come closer 🤍</button>
+            </div>
+        </section>
+
+        <section id="scene-closeness" class="scene">
+            <p class="fade-in">If you were here...</p>
+        </section>
+
+        <section id="scene-hug" class="scene">
+            <div class="hug-zone" id="hug-trigger">
+                <div class="hug-circle">
+                    <div class="inner-glow"></div>
+                    <span class="hug-emoji">🫂</span>
+                </div>
+                <p id="instruction-text">Press and hold the screen 🤍</p>
+                <p id="hug-message" class="hidden"></p>
+            </div>
+        </section>
+
+        <section id="scene-final" class="scene">
+            <div class="final-content">
+                
+                <div class="photo-frame">
+                    <img src="us.jpeg" alt="Us">
+                </div>
+
+                <p class="fade-in">Even when I’m not beside you...This is how I’d hold you.</p>
+                <p class="fade-in">I wish everyday we could just hug each other....</p>
+                <p class="fade-in">After every bad and good things at the end of the day we could hug each other and solve all the problems..</p>
+                <p class="fade-in-bold">Slow. Warm. Real.</p>
+                
+                <h1 class="fade-in">Happy Hug Day my love 🫂🤍</h1>
+                
+                <button id="replay-btn" class="main-btn">Hold me again 🤍</button>
+            </div>
+        </section>
+    </div>
+
+    <button id="mute-btn">🔊</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
